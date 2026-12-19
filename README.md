@@ -27,7 +27,13 @@ The images were divided into three datasets:
 
 The images were resized to 128 × 128 pixels and normalised before model training.
 
-Dataset source: Kaggle.
+**Dataset:** PlantVillage Dataset
+
+**Source:** Kaggle
+
+**Dataset Link:** https://www.kaggle.com/datasets/arjuntejaswi/plant-village
+
+The project uses three tomato leaf categories: Early Blight, Late Blight, and Healthy.
 
 ## 3. Technologies Used
 
