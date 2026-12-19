@@ -1,67 +1,115 @@
-# AI-Based Plant Disease Detection System
+# AI-Based Plant Disease Detection System Using CNN
 
-# Project Overview
-This project uses a Convolutional Neural Network (CNN) to identify tomato leaf conditions from images. It classifies tomato leaves into three categories: Tomato Early Blight, Tomato Late Blight, and Tomato Healthy.
+## 1. Project Overview
 
-The system also provides a simple web application built with Streamlit, where users can upload tomato leaf images and receive predictions.
+This project involves the development of an AI-based system for detecting tomato leaf diseases using a Convolutional Neural Network (CNN).
 
-# Dataset
-The dataset was obtained from the PlantVillage dataset on Kaggle.
+The system classifies tomato leaf images into three categories:
 
-It contains 4,500 images distributed across three classes:
+- Tomato Early Blight
+- Tomato Late Blight
+- Tomato Healthy
 
-- Tomato Early Blight: 1,000 images
-- Tomato Healthy: 1,591 images
-- Tomato Late Blight: 1,909 images
+A simple web application was developed using Streamlit to allow users to upload tomato leaf images and receive predictions.
 
-The dataset was divided into:
-- Training data: 80% (3,600 images)
-- Validation data: 20% (900 images)
+## 2. Dataset Description
 
-# Technologies Used
+The project uses a labelled image dataset containing 4,500 tomato leaf images belonging to three classes.
+
+The images were divided into three datasets:
+
+| Dataset | Number of Images |
+|---|---:|
+| Training | 3,149 |
+| Validation | 674 |
+| Testing | 677 |
+| **Total** | **4,500** |
+
+The images were resized to 128 × 128 pixels and normalised before model training.
+
+Dataset source: Add the original dataset provider and link here.
+
+## 3. Technologies Used
+
 - Python
 - TensorFlow and Keras
 - NumPy
 - Matplotlib
+- Scikit-learn
 - Pillow
 - Streamlit
 
-# Model Development
-A simple Convolutional Neural Network (CNN) was developed to classify the tomato leaf images.
+## 4. Model Development
 
-The images were resized to 128 × 128 pixels and the model was trained for 5 epochs.
+A Convolutional Neural Network (CNN) was developed using TensorFlow/Keras.
 
-# Model Performance
-The model achieved the following validation results:
+The model consists of:
+- Rescaling layer
+- Two convolutional layers
+- Two max-pooling layers
+- Flatten layer
+- Dense layer
+- Output layer with three classes
 
-- Validation Accuracy: 90.44%
-- Validation Loss: 0.3125
+The model was trained for 5 epochs using the Adam optimizer.
 
-# Application Features
+## 5. Model Evaluation
+
+The model was evaluated using the separate testing dataset containing 677 images.
+
+The following results were obtained:
+
+- Test Accuracy: 92.91%
+- Test Loss: 0.1962
+
+### Classification Report
+
+| Class | Precision | Recall | F1-score |
+|---|---:|---:|---:|
+| Tomato Early Blight | 0.79 | 0.93 | 0.86 |
+| Tomato Late Blight | 0.96 | 0.87 | 0.91 |
+| Tomato Healthy | 1.00 | 1.00 | 1.00 |
+
+The confusion matrix and misclassified image analysis were also used to examine the model's performance.
+
+## 6. Application Features
+
+The Streamlit application provides the following features:
+
 - Upload tomato leaf images.
 - Display uploaded images.
-- Predict whether a tomato leaf is healthy or affected by Early Blight or Late Blight.
-- Display the predicted class.
+- Predict tomato leaf conditions.
+- Classify images into Early Blight, Late Blight, or Healthy.
 
-# How to Run the Project
+## 7. How to Run the Project
 
-1. Install the required libraries:
+### Step 1: Install the required libraries
 
 ```bash
-pip install tensorflow streamlit numpy matplotlib pillow
+pip install -r requirements.txt
 ```
 
-2. Ensure that `app.py` and `plant_disease_model.keras` are in the project folder.
-
-3. Run the application:
+### Step 2: Run the application
 
 ```bash
 python -m streamlit run app.py
 ```
 
-4. Upload a tomato leaf image to obtain a prediction.
+### Step 3: Upload an image
 
-# Conclusion
-The project demonstrates the use of deep learning and image classification to identify selected tomato leaf conditions. The trained model achieved 90.44% validation accuracy and was integrated into a Streamlit web application.
+Upload a tomato leaf image through the application to receive a prediction.
 
-**Note:** The system is limited to the three tomato leaf categories used during training. Its predictions should be treated as model outputs rather than professional agricultural diagnoses.
+## 8. Project Limitations
+
+- The system is limited to the three tomato leaf categories used during training.
+- Some Early Blight and Late Blight images were incorrectly classified.
+- Variations in leaf appearance and image quality may affect prediction performance.
+- The system should be treated as an image classification tool rather than a substitute for professional agricultural diagnosis.
+
+## 9. Conclusion
+
+The project demonstrates how deep learning and computer vision can be applied to agricultural disease detection.
+
+The developed CNN model achieved 92.91% accuracy on the testing dataset and was successfully integrated into a Streamlit application.
+
+The project provides a simple demonstration of how artificial intelligence can support the identification of selected tomato leaf diseases.
