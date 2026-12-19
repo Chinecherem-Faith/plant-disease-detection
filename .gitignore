@@ -1,4 +1,5 @@
 dataset/
+dataset_split/
 __pycache__/
 .ipynb_checkpoints/
 .venv/
